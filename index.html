@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Planner</title>
+</head>
+<body>
+    <h1>Party Planner</h1>
+    <form id="party-form">
+        <label for="party-name">Party Name:</label>
+        <input type="text" id="party-name" name="party-name" required><br>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required><br>
+
+        <label for="time">Time:</label>
+        <input type="time" id="time" name="time" required><br>
+
+        <h2>Guests</h2>
+        <div id="guest-list">
+            <label for="guest-name">Add Guest:</label>
+            <input type="text" id="guest-name" name="guest-name" placeholder="Guest Name">
+            <button type="button" onclick="addGuest()">Add</button><br>
+            <ul id="guests"></ul>
+        </div>
+
+        <h2>RSVP Management</h2>
+        <div id="rsvp-list">
+            <label for="rsvp">RSVP Status:</label>
+            <select id="rsvp" name="rsvp">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+                <option value="maybe">Maybe</option>
+            </select>
+        </div>
+
+        <button type="submit">Create Party</button>
+    </form>
+
+    <script>
+        function addGuest() {
+            const guestName = document.getElementById('guest-name').value;
+            if (guestName) {
+                const li = document.createElement('li');
+                li.textContent = guestName;
+                document.getElementById('guests').appendChild(li);
+                document.getElementById('guest-name').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
